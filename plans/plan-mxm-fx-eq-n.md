@@ -135,12 +135,12 @@ accepted, one premise rejected with the permanence it asked for stated). **Appro
 (2026-10-14, *"Approve and build"*, decisions 16 and 17 as proposed); SC.0 done; SC.1–SC.3 built (2026-10-14), their code review approved in round 2 (one finding,
 accepted: only a dynamic shape's solo listens to the key). SC.4, listening in Bitwig at home, is next. **Revision 23 — F1, dynamic bands, designed for the owner's approval** (2026-10-14; §7.1, decisions
 12–14; its design approved by the agent-loop in round 8, 2026-10-14: 17 findings over seven rounds,
-all accepted). **Approved by the owner** (2026-10-14, *"Approve, values as proposed"*); F1.0 done, the brief's §C; F1.1, the DSP, built; F1.2–F1.4, the shell, the editor and the two presets, built; their code review approved in round 3 (2026-10-14: 6 findings over two rounds, all accepted). F1.5, the owner's listening and DAW checks, is next. **Revision 21 — E4 built** (2026-10-14): the factory set and the host tests, below. **Revision 20 — moved to its own repository** (2026-10-13). E1–E3 were built in the archived
+all accepted). **Approved by the owner** (2026-10-14, *"Approve, values as proposed"*); F1.0 done, the brief's §C; F1.1, the DSP, built; F1.2–F1.4, the shell, the editor and the two presets, built; their code review approved in round 3 (2026-10-14: 6 findings over two rounds, all accepted). F1.5, the owner's listening and DAW checks, is next. **Revision 21 — E4 built** (2026-10-14): the factory set and the host tests, below. **Revision 20 — moved to its own repository** (2026-10-13). E1–E3 were built in the
 monorepo after the split, by mistake, and are being ported here onto the live mxm-kit: the DSP
 crate unchanged, the shell onto nice-plug 0.4.2, the editor onto the kit's keyboard language
-(`mxm_ui::navigation`, `mxm-keys`) in place of the archive's `held` layer, and the analyser on the
+(`mxm_ui::navigation`, `mxm-keys`) in place of the monorepo's `held` layer, and the analyser on the
 kit's new `mxm-fft`. Paths below that name `crates/ui`, `crates/mxm-preset` and the like are the
-kit's crates; the archive's revision history is kept as it was.
+kit's crates; the revision history from the monorepo is kept as it was.
 
 The plan's own agent-loop review was stopped by the owner at revision 16, unapproved (2026-10-12, *"yes stop the review now"*). Rounds 1–12 reviewed revisions up to 15, and round 13 was cancelled mid-round.
 Round 13's six filed findings are answered here: the solo path, Space ownership, the end-to-end
@@ -191,7 +191,7 @@ approved; **E1, the DSP crate** (2026-10-13), measured, and its code approved by
 | 23 | **F1 designed** (2026-10-14), §7.1, for the owner's approval: range-only controls, each band's own region as its detector, no external side chain yet (decisions 12–14); four parameters appended per slot; Wise's form (audio in series, detectors in parallel, a fixed detector filter); a dynamic band never parks; delivery F1.0–F1.5. |
 | 22 | **E5, first findings** (the owner in MXM Player, 2026-10-14): solo is a toggle, not held; the gain scale fades while no band in the sound has a gain; the empty Band card's hover says how to get a band. A freeze found on the way is the baseview fork's (its frame clock starved input on a 59 Hz screen), fixed there. Then: Solo is the kit's toggle; a silence empties the spectrum, the long window's lows included. Code review approved in three rounds, with the baseview fix (2026-10-14). |
 | 21 | **E4 built** (2026-10-14): thirteen factory presets generated from a design table in the editor's units, the brief's eight examples plus five so every shape is used, each in the lowest slots at Init's output; `host-tests/` through MXM Player: discovered as an effect, the editor offered, Init bit-exact dry in the chain, a band restored through the CLAP state heard and ringing down to exact silence, the player's bypass bit-exact; the lock on kit `f459221` and player `cd3eae3`. |
-| 20 | **Moved to its own repository**, `mxm-audio/mxm-fx-eq-n` (2026-10-13): the archive was the wrong home. The DSP crate came across unchanged (50 tests, on 1.87 too); the FFT became mxm-kit's `mxm-fft`; the shell and the editor are ported onto the live kit, the editor's keys onto its keyboard language. |
+| 20 | **Moved to its own repository**, `mxm-audio/mxm-fx-eq-n` (2026-10-13): the monorepo was the wrong home. The DSP crate came across unchanged (50 tests, on 1.87 too); the FFT became mxm-kit's `mxm-fft`; the shell and the editor are ported onto the live kit, the editor's keys onto its keyboard language. |
 | 19 | **E3 built** (2026-10-13): the graph, the column of tree cards, the Out meter, the held-key keyboard (`crates/ui`'s `held`), plain undo with epochs, held solo, the analyser on `crates/mxm-fft` (X0, X1) within a 2 ms budget, accessibility, the editor checks; the probe deleted. Undo records at the editor's own host context, so §5.4's binding observer and §6's `mxm-preset` change were not needed. |
 | 18 | **E2 built** (2026-10-13): `plugins/mxm-fx-eq-n`, 146 permanent parameters with reserved stepped domains, the empty-EQ Init, the preset seam, solo as a transient command, the analyser ring and the Out meter, no editor yet. `clap-validator`'s parameter fuzz found a subnormal output, now flushed in the DSP. |
 | 17 | **E1 built** (2026-10-13), after the owner moved past the open E0.5 items (*"no continue the plan"*). The cramping method is chosen: **matched designs** (Vicanek's impulse-invariant poles, numerators fitted to the analogue magnitude) realised in the SVF itself, so the modulation and precision case for the SVF stands. Precision: `f64` state. The measurements are in `crates/mxm-fx-eq-n-dsp/AGENTS.md`. |
@@ -644,7 +644,7 @@ red-green colour-blind.
 The owner's ruling (2026-10-12): *"follow newDAWn's held-key model"*. In the live collection that
 model is the law for every editor already: **the keyboard language** (mxm-kit's design system §11,
 engine `mxm-keys`, the keymap in use in the folder newDAWn and every editor share), read through
-`mxm_ui::navigation`'s cursor. The archive's K1 table and its `held` layer are replaced by it (revision
+`mxm_ui::navigation`'s cursor. The monorepo's K1 table and its `held` layer are replaced by it (revision
 20). Nothing here is the EQ's own but what the bands' verbs do.
 
 - **The column and the bars are the cursor's**, as in every editor: the arrows walk the controls,
@@ -664,7 +664,7 @@ engine `mxm-keys`, the keymap in use in the folder newDAWn and every editor shar
 - **A gesture is one host gesture and one undo step**; BACK puts it back. BACK also cancels a mouse
   drag on the graph, as on every shared control.
 - **Typing is the cursor's**: a focused text field or an open menu makes it inert.
-- **Space** is not the language's, and the live window adapter has no key capture of the archive's
+- **Space** is not the language's, and the live window adapter has no key capture of the monorepo's
   kind; whether a host's transport hears it is E5's check.
 
 **Proved by** the plugin's own language tests (every verb on the graph, gesture balance, BACK) and
