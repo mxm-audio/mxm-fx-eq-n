@@ -108,8 +108,9 @@ It is one of the MXM products, each in its own repository under
 [github.com/mxm-audio](https://github.com/mxm-audio), built on the MIT-licensed
 [mxm-kit](https://github.com/mxm-audio/mxm-kit) — the design system, keyboard navigation, presets,
 modulation, the control map and the checks every plugin shares. Until 2026-10 all of it was one
-repository. This product was begun there after the split by mistake and moved here on
-2026-10-13; its own `plans/` and `docs/` carry what it was built from.
+repository, the monorepo. This product was begun there after the split by mistake and moved here
+on 2026-10-13; its own `plans/` and `docs/` carry what it was built from. Any other `plans/plan-…`
+cited here is one of the monorepo's design documents, which are not in this repository.
 
 Reference-quality open source: clarity beats cleverness, and every nontrivial algorithm names the
 technique or paper it comes from.
