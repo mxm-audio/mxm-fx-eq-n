@@ -897,7 +897,7 @@ impl EqApp {
         );
         // With a group the title's hover names every band in it (plan §7.9).
         if let Some(names) = group_names(self) {
-            let margin = mxm_ui::space::SPACE_5;
+            let margin = mxm_ui::space::CARD_PADDING;
             let height = ui.text_style_height(&egui::TextStyle::Heading);
             let strip = Rect::from_min_size(
                 rect.left_top() + vec2(margin, margin),
@@ -1459,12 +1459,14 @@ impl EqApp {
                     SAVE_NOTHING_DESCRIPTION
                 };
                 let clicked = navigation::at(ui, "save reference", |ui| {
+                    // As wide as either word, the room its leaf holds.
+                    let size = vec2(ui.available_width(), mxm_ui::space::MIN_TARGET);
                     let response = ui
-                        .add_enabled(
-                            enabled,
-                            egui::Button::new(if taken { "Replace" } else { "Save" })
-                                .min_size(vec2(0.0, mxm_ui::space::MIN_TARGET)),
-                        )
+                        .add_enabled_ui(enabled, |ui| {
+                            let word = if taken { "Replace" } else { "Save" };
+                            ui.add_sized(size, egui::Button::new(word))
+                        })
+                        .inner
                         .on_hover_text(description)
                         .on_disabled_hover_text(description);
                     navigation::mark_unclaimed(ui, response.id, response.rect);

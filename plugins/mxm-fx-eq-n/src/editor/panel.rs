@@ -3,7 +3,7 @@
 
 use egui::{Key, Modifiers, Stroke, Ui, vec2};
 use mxm_ui::navigation;
-use mxm_ui::space::{SPACE_3, SPACE_5};
+use mxm_ui::space::{GUTTER, SPACE_3};
 use mxm_ui::theme::Tokens;
 use mxm_ui::visual::EMPHASIS_STROKE;
 use nice_plug::context::gui::GuiContext;
@@ -229,7 +229,7 @@ impl EqApp {
             .frame(
                 egui::Frame::new()
                     .fill(tokens.canvas)
-                    .inner_margin(egui::Margin::same(SPACE_5 as i8)),
+                    .inner_margin(egui::Margin::same(GUTTER as i8)),
             )
             .show(ui, |ui| self.surface(ui, &tokens));
 

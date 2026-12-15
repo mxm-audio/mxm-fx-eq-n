@@ -53,13 +53,13 @@ use crate::view::ViewSettings;
 
 /// The window the editor opens at: inside the quarter-4K budget, as tall as the column's tallest
 /// state with no scrolling (`the_opening_size_holds_the_column_without_scrolling`).
-pub const REFERENCE: (u32, u32) = (1_532, 876);
+pub const REFERENCE: (u32, u32) = (1_468, 740);
 /// One card wide, and never narrower than the app bar's last compact step
 /// (`the_app_bar_holds_in_the_minimum_window`). Narrower than graph and column, the surface scrolls
 /// sideways with the column still beside the graph (plan §5.1).
 pub const MINIMUM: (u32, u32) = (420, 480);
 /// Each column's fixed width.
-pub const COLUMN_WIDTH: f32 = 320.0;
+pub const COLUMN_WIDTH: f32 = 288.0;
 /// The two columns of cards beside each other (decision 30), and the gap between them.
 pub const COLUMNS_WIDTH: f32 = 2.0 * COLUMN_WIDTH + mxm_ui::space::SPACE_3;
 /// Below this the graph stops shrinking and the surface scrolls sideways instead (plan §5.1).
