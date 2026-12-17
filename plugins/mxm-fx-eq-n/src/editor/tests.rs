@@ -613,6 +613,11 @@ fn undo_and_redo_reverse_whole_actions_in_order() {
     let redone = rig.band(0);
     assert_eq!((redone.freq, redone.gain_db), (edited.freq, edited.gain_db));
     assert!(rig.gestures_balanced());
+    // The window claims the chords it reads, so a host hands them over; Alt stays the host's.
+    let takes = |which, modifiers| mxm_ui::navigation::takes_key(&rig.ctx, which, modifiers);
+    assert!(super::panel::CHORDS.iter().all(|&(m, k)| takes(k, m)));
+    assert!(takes(Key::Z, ctrl | egui::Modifiers::SHIFT));
+    assert!(!takes(Key::B, ctrl) && !takes(Key::Z, egui::Modifiers::ALT));
 }
 
 #[test]
@@ -4971,8 +4976,15 @@ fn copy_cut_and_paste_carry_every_field() {
     rig.app.text.insert("freq", Some("12".to_owned()));
     let selection = rig.app.selection();
     rig.press(vec![key(Key::X, true, egui::Modifiers::COMMAND)]);
+    let takes =
+        |rig: &Rig, which| mxm_ui::navigation::takes_key(&rig.ctx, which, egui::Modifiers::COMMAND);
+    assert!(
+        !takes(&rig, Key::Z) && !takes(&rig, Key::X),
+        "typing: none claimed, they are the text field's"
+    );
     rig.app.text.insert("freq", None);
     rig.press(Vec::new());
+    assert!(takes(&rig, Key::X), "claimed again");
     assert_eq!(rig.app.selection(), selection, "typing: nothing cut");
     rig.press(vec![key(Key::X, true, egui::Modifiers::COMMAND)]);
     rig.press(Vec::new());

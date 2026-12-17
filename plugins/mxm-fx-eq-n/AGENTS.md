@@ -175,6 +175,8 @@ transaction.
   (`navigation::paged_with_bar`, every card a `bar_card`); **the graph is a surface**
   (`navigation::surface`, `on_surface`), where MOVE, VALUE, EXTENT, MICRO's edges, DUPLICATE, ADD,
   REMOVE and DELETE act on the bands, OUT keeps a gesture as one undo step and BACK reverts it.
+  **The Command chords it reads** (undo, redo, Select all, the clipboard: `panel::CHORDS`) its
+  window claims (`navigation::claim_chords`), none while a value is typed, or a host keeps them.
 - **Solo is a toggle** (the owner, 2026-10-14), latched on the selected band until pressed again,
   another selection, the band leaving the sound, a patch replaced or the editor closed; Ctrl/Cmd on
   a point solos while held. **The gain scale fades** while no band in the sound has a gain.

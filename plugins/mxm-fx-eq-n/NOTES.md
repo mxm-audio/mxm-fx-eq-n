@@ -605,7 +605,10 @@ The full text of each follows, in *The editor in full*.
     mutex, so every instance in the process shares it, and the tests that use it take turns
     (`clipboard_turn`). Ctrl/Cmd+A, C, X, V are read where undo is (`handle_shortcuts`), as
     newDAWn's standard shortcuts outside the keymap, and not while a value is typed (`inert`);
-    egui-baseview sends each as a key press.
+    egui-baseview sends each as a key press. The window claims them, undo and redo with them
+    (`panel::CHORDS`, mxm-kit's `navigation::claim_chords`), and none while a value is typed:
+    the kit's `takes_key` gives every unclaimed Command chord to the host, so before the claim
+    (2026-12-18) a host that keeps them never sent them to the real window.
   - *The title's hover*: mxm-ui's card title takes no hover, so the editor lays a hover-only
     strip over the title's line (`group_names`), the heading's height inside the card's padding.
   - *The group's limits read frequencies as they run* (`plain_heard`): below a rate's top a band

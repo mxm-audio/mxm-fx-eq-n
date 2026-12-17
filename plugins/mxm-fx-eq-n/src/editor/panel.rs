@@ -9,6 +9,17 @@ use mxm_ui::visual::EMPHASIS_STROKE;
 use nice_plug::context::gui::GuiContext;
 
 use super::{CARDS, EqApp, METER_RAIL, history};
+
+/// The Command chords the editor reads itself (`handle_shortcuts`): undo (redo with Shift), redo,
+/// select all and the clipboard; while a value is typed, none.
+pub(crate) const CHORDS: [(Modifiers, Key); 6] = [
+    (Modifiers::COMMAND, Key::Z),
+    (Modifiers::COMMAND, Key::Y),
+    (Modifiers::COMMAND, Key::A),
+    (Modifiers::COMMAND, Key::C),
+    (Modifiers::COMMAND, Key::X),
+    (Modifiers::COMMAND, Key::V),
+];
 use crate::view::ViewSettings;
 
 /// How long a pause in the wheel ends its gesture.
@@ -219,6 +230,8 @@ impl EqApp {
             }
             self.last_target = target;
         }
+        // The window claims the chords it reads, so a host hands them over; none while typing.
+        navigation::claim_chords(&ctx, if inert { &[] } else { &CHORDS });
         if !inert {
             self.handle_shortcuts(&ctx);
         }

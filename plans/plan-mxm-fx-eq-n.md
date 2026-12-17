@@ -2021,8 +2021,8 @@ solo plays and the keyboard's MOVE edge takes. Editor state, never saved, never 
   shortcuts outside the shared keymap (newDAWn's `crates/newdawn-ui/AGENTS.md`: "Ctrl/Cmd+C, X, V
   work on parts and notes"; its tests press "standard shortcuts" as keys), so the keyboard language
   and its one keymap are unchanged and nothing lands in one and not the other. The plugin's window
-  (egui-baseview) delivers them as keys, as it does Ctrl/Cmd+Z, so the editor reads them where it
-  reads undo (`handle_shortcuts`). **While a value is being typed** (`inert`) they are the text
+  (egui-baseview) delivers them as keys, as it does Ctrl/Cmd+Z, once the window claims them
+  (`navigation::claim_chords`), so the editor reads them where it reads undo (`handle_shortcuts`). **While a value is being typed** (`inert`) they are the text
   field's, not the selection's; a value typed into the Band card, entered, is a card edit like any
   other and moves the group (below).
 - **The primary after a gesture**: it stays if it is still selected; else, after a rectangle or
